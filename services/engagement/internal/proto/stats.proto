@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package stats;
+
+option go_package = "./stats";
+
+service StatsService {
+  rpc GetPostStats(PostRequest) returns (PostStats);
+}
+
+message PostRequest {
+  string post_id = 1;
+}
+
+message PostStats {
+  string post_id = 1;
+  int64 like_count = 2;
+}
